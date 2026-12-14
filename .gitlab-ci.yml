@@ -1,0 +1,19 @@
+image: gradle:8.7-jdk17
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+stages:
+  - build_app
+
+before_script:
+  - chmod +x ./gradlew
+
+build_job:
+  stage: build_app
+  script:
+    - ./gradlew clean build -x test
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 week
